@@ -23,6 +23,8 @@ type Options struct {
 	EmitParamsStructPointers  bool `json:"emit_params_struct_pointers" yaml:"emit_params_struct_pointers"`
 	EmitMethodsWithDbArgument bool `json:"emit_methods_with_db_argument,omitempty" yaml:"emit_methods_with_db_argument"`
 	EmitPointersForNullTypes  bool `json:"emit_pointers_for_null_types" yaml:"emit_pointers_for_null_types"`
+	// Emits []*T for nullable array parameters: sqlc.narg(x)::text[] becomes []*string.
+	EmitPointersForNullArrayElements bool `json:"emit_pointers_for_null_array_elements,omitempty" yaml:"emit_pointers_for_null_array_elements"`
 	// nil inherits EmitPointersForNullTypes; non-nil overrides for enums only.
 	EmitPointersForNullEnumTypes *bool             `json:"emit_pointers_for_null_enum_types,omitempty" yaml:"emit_pointers_for_null_enum_types"`
 	EmitEnumValidMethod          bool              `json:"emit_enum_valid_method,omitempty" yaml:"emit_enum_valid_method"`

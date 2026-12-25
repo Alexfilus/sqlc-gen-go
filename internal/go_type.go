@@ -64,6 +64,9 @@ func goType(req *plugin.GenerateRequest, options *opts.Options, col *plugin.Colu
 		return "[]" + typ
 	}
 	if col.IsArray {
+		if options.EmitPointersForNullArrayElements && col.IsNamedParam && !col.NotNull && canPointTo(typ) {
+			typ = "*" + typ
+		}
 		return strings.Repeat("[]", int(col.ArrayDims)) + typ
 	}
 	return typ
@@ -92,4 +95,12 @@ func goInnerType(req *plugin.GenerateRequest, options *opts.Options, col *plugin
 	default:
 		return "interface{}"
 	}
+}
+
+// canPointTo reports whether typ needs a pointer to represent NULL.
+func canPointTo(typ string) bool {
+	return !strings.HasPrefix(typ, "[]") &&
+		!strings.HasPrefix(typ, "*") &&
+		typ != "interface{}" &&
+		typ != "any"
 }
