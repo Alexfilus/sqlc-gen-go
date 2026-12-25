@@ -15,6 +15,7 @@ type QueryValue struct {
 	Name        string
 	DBName      string // The name of the field in the database. Only set if Struct==nil.
 	Struct      *Struct
+	Item        *ParamsItem // Only set for params, see EmitParamsItem.
 	Typ         string
 	SQLDriver   opts.SQLDriver
 

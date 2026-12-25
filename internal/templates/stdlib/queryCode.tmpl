@@ -10,6 +10,7 @@ type {{.Arg.Type}} struct { {{- range .Arg.UniqueFields}}
   {{.Name}} {{.Type}} {{if .Tag}}{{$.Q}}{{.Tag}}{{$.Q}}{{end}}
   {{- end}}
 }
+{{template "paramsItem" .Arg}}
 {{end}}
 
 {{if .Ret.EmitStruct}}

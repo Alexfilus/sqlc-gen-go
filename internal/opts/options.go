@@ -25,6 +25,9 @@ type Options struct {
 	EmitPointersForNullTypes  bool `json:"emit_pointers_for_null_types" yaml:"emit_pointers_for_null_types"`
 	// Emits []*T for nullable array parameters: sqlc.narg(x)::text[] becomes []*string.
 	EmitPointersForNullArrayElements bool `json:"emit_pointers_for_null_array_elements,omitempty" yaml:"emit_pointers_for_null_array_elements"`
+	// Emits an item struct with Append and Reset for queries with several array parameters.
+	// The arrays must be parallel, as in unnest(a), unnest(b).
+	EmitParamsItem bool `json:"emit_params_item,omitempty" yaml:"emit_params_item"`
 	// nil inherits EmitPointersForNullTypes; non-nil overrides for enums only.
 	EmitPointersForNullEnumTypes *bool             `json:"emit_pointers_for_null_enum_types,omitempty" yaml:"emit_pointers_for_null_enum_types"`
 	EmitEnumValidMethod          bool              `json:"emit_enum_valid_method,omitempty" yaml:"emit_enum_valid_method"`

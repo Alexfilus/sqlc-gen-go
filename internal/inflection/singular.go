@@ -44,6 +44,11 @@ func Singular(s SingularParams) string {
 		return "wave"
 	}
 
+	// Manual fix for incorrect handling of "bonuses"
+	if strings.ToLower(s.Name) == "bonuses" {
+		return "bonus"
+	}
+
 	if strings.ToLower(s.Name) == "metadata" {
 		return "metadata"
 	}

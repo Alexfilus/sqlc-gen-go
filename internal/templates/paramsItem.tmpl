@@ -1,0 +1,27 @@
+{{define "paramsItem"}}
+{{- $params := .Type}}
+{{- with .Item}}
+// {{.Name}} is one element of every array parameter of {{$params}}.
+type {{.Name}} struct { {{- range .Fields}}
+  {{.Name}} {{.Type}}
+  {{- end}}
+}
+
+// Reset empties the array parameters but keeps their memory{{if .Scalars}}, and sets the other parameters{{end}}.
+func (p *{{$params}}) Reset({{.ScalarPairs}}) {
+  {{- range .Scalars}}
+  p.{{.Param}} = {{.Name}}
+  {{- end}}
+  {{- range .Fields}}
+  p.{{.Param}} = p.{{.Param}}[:0]
+  {{- end}}
+}
+
+// Append adds one element to every array parameter.
+func (p *{{$params}}) Append(item {{.Name}}) {
+  {{- range .Fields}}
+  p.{{.Param}} = append(p.{{.Param}}, item.{{.Name}})
+  {{- end}}
+}
+{{end}}
+{{- end}}

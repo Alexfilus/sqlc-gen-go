@@ -262,6 +262,13 @@ func buildQueries(req *plugin.GenerateRequest, options *opts.Options, structs []
 			if len(query.Params) <= qpl && query.Cmd != ":copyfrom" {
 				gq.Arg.Emit = false
 			}
+
+			if options.EmitParamsItem && gq.Arg.Emit {
+				gq.Arg.Item, err = buildParamsItem(query.Cmd, gq.MethodName, s, options)
+				if err != nil {
+					return nil, err
+				}
+			}
 		}
 
 		if len(query.Columns) == 1 && query.Columns[0].EmbedTable == nil {
