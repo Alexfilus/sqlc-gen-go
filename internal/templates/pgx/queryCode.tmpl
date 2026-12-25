@@ -62,11 +62,20 @@ func (q *Queries) {{.MethodName}}(ctx context.Context, {{if .Arg.Pair}}{{.Arg.Pa
 	}
 	defer rows.Close()
 	for rows.Next() {
+		{{- if and .Ret.IsStruct (not .Ret.EmitPointer)}}
+		*dest = append(*dest, {{.Ret.Type}}{})
+		{{.Ret.Name}} := &(*dest)[len(*dest)-1]
+		if err := rows.Scan({{.Ret.Scan}}); err != nil {
+			*dest = (*dest)[:len(*dest)-1]
+			return {{if $.WrapErrors}}fmt.Errorf("query {{.MethodName}}: %w", err){{else}}err{{end}}
+		}
+		{{- else}}
 		var {{.Ret.Name}} {{.Ret.Type}}
 		if err := rows.Scan({{.Ret.Scan}}); err != nil {
 			return {{if $.WrapErrors}}fmt.Errorf("query {{.MethodName}}: %w", err){{else}}err{{end}}
 		}
 		*dest = append(*dest, {{.Ret.ReturnName}})
+		{{- end}}
 	}
 	if err := rows.Err(); err != nil {
 		return {{if $.WrapErrors}}fmt.Errorf("query {{.MethodName}}: %w", err){{else}}err{{end}}
