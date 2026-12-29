@@ -406,6 +406,14 @@ func (i *importer) queryImports(filename string) fileImports {
 		std["fmt"] = struct{}{}
 	}
 
+	// Grow of the params struct
+	for _, q := range gq {
+		if q.Arg.Item != nil {
+			std["slices"] = struct{}{}
+			break
+		}
+	}
+
 	return sortedImports(std, pkg)
 }
 

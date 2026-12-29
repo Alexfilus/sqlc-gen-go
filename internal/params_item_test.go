@@ -75,6 +75,15 @@ func (p *SaveItemsParams) Reset(updatedBy string) {
 	p.Params = p.Params[:0]
 }
 
+// Grow makes room for n more elements in every array parameter, so that n calls of Append do not allocate.
+func (p *SaveItemsParams) Grow(n int) {
+	p.UserIds = slices.Grow(p.UserIds, n)
+	p.PostBodies = slices.Grow(p.PostBodies, n)
+	p.LoyaltyBonuses = slices.Grow(p.LoyaltyBonuses, n)
+	p.Meta = slices.Grow(p.Meta, n)
+	p.Params = slices.Grow(p.Params, n)
+}
+
 // Append adds one element to every array parameter.
 func (p *SaveItemsParams) Append(item SaveItemsItem) {
 	p.UserIds = append(p.UserIds, item.UserID)
@@ -86,6 +95,9 @@ func (p *SaveItemsParams) Append(item SaveItemsItem) {
 `
 	if !strings.Contains(got, want) {
 		t.Errorf("want fragment:\n%s\ngot:\n%s", want, got)
+	}
+	if !strings.Contains(got, "\t\"slices\"\n") {
+		t.Errorf("slices must be imported:\n%s", got)
 	}
 }
 
@@ -119,6 +131,9 @@ func TestParamsItemIsNotEmitted(t *testing.T) {
 			if strings.Contains(got, "SaveItemsItem") {
 				t.Errorf("unexpected item:\n%s", got)
 			}
+			if strings.Contains(got, `"slices"`) {
+				t.Errorf("unexpected import of slices:\n%s", got)
+			}
 		})
 	}
 }
@@ -136,6 +151,12 @@ func TestParamsItemErrors(t *testing.T) {
 			"method name", "parameter Reset conflicts",
 			[]*plugin.Column{
 				paramColumn("ids", "text", true), paramColumn("sums", "int8", true), paramColumn("reset", "bool", false),
+			},
+		},
+		{
+			"grow method name", "parameter Grow conflicts",
+			[]*plugin.Column{
+				paramColumn("ids", "text", true), paramColumn("sums", "int8", true), paramColumn("grow", "bool", false),
 			},
 		},
 	} {

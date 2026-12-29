@@ -65,7 +65,7 @@ func buildParamsItem(cmd, methodName string, params *Struct, options *opts.Optio
 		return nil, nil
 	}
 	for _, f := range params.Fields {
-		if f.Name == "Append" || f.Name == "Reset" {
+		if f.Name == "Append" || f.Name == "Grow" || f.Name == "Reset" {
 			return nil, fmt.Errorf("query %s: parameter %s conflicts with a method of %s", methodName, f.Name, params.Name)
 		}
 	}

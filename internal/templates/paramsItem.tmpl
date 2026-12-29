@@ -17,6 +17,13 @@ func (p *{{$params}}) Reset({{.ScalarPairs}}) {
   {{- end}}
 }
 
+// Grow makes room for n more elements in every array parameter, so that n calls of Append do not allocate.
+func (p *{{$params}}) Grow(n int) {
+  {{- range .Fields}}
+  p.{{.Param}} = slices.Grow(p.{{.Param}}, n)
+  {{- end}}
+}
+
 // Append adds one element to every array parameter.
 func (p *{{$params}}) Append(item {{.Name}}) {
   {{- range .Fields}}
